@@ -14,13 +14,9 @@ body { margin: 0; background: var(--ink); color: var(--white); font-family: 'Man
 a { color: inherit; text-decoration: none; }
 .noise { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
 .header { height: 88px; padding: 0 6.2%; display: flex; align-items: center; justify-content: space-between; position: absolute; z-index: 5; top: 0; left: 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,.18); }
-.brand { display: inline-flex; align-items: center; gap: 13px; }
-.brand-mark { width: 27px; height: 29px; display: flex; align-items: end; gap: 3px; transform: skew(-18deg); }
-.brand-mark span { display: block; width: 6px; background: var(--blue); box-shadow: 0 0 13px rgba(98,201,244,.4); }
-.brand-mark span:nth-child(1) { height: 17px; }.brand-mark span:nth-child(2) { height: 25px; }.brand-mark span:nth-child(3) { height: 21px; }
-.brand-copy { display: grid; gap: 3px; letter-spacing: .11em; }
-.brand-copy strong { font-size: 11px; font-weight: 800; }
-.brand-copy small { font-size: 8px; color: #a9bdcc; letter-spacing: .12em; }
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.brand-logo { display: block; width: 158px; height: auto; object-fit: contain; }
+.brand-caption { color: #b9cbd7; font-size: 7px; line-height: 1.2; font-weight: 800; letter-spacing: .17em; }
 .header-date { font-size: 10px; font-weight: 700; letter-spacing: .13em; color: #d8e7f0; }
 .header-date span { color: var(--blue); margin-left: 12px; font-size: 15px; }
 .hero { min-height: 780px; height: 100svh; max-height: 1050px; position: relative; display: flex; align-items: center; overflow: hidden; background: #071525; }
@@ -107,8 +103,9 @@ h2 { margin: 25px 0 0; font-size: clamp(43px, 6vw, 76px); line-height: 1.04; let
 
 @media (max-width: 760px) {
   .header { height: 72px; padding: 0 6%; }
-  .brand { gap: 9px; }.brand-mark { transform: scale(.85) skew(-18deg); transform-origin: left center; }
-  .brand-copy strong { font-size: 9px; }.brand-copy small { font-size: 6px; }
+  .brand { gap: 2px; }
+  .brand-logo { width: 132px; }
+  .brand-caption { font-size: 5.5px; letter-spacing: .13em; }
   .header-date { font-size: 8px; letter-spacing: .08em; }.header-date span { margin-left: 4px; }
   .hero { min-height: 720px; height: 100svh; max-height: 900px; align-items: center; }
   .hero-video { object-position: 58% center; }
@@ -139,37 +136,4 @@ h2 { margin: 25px 0 0; font-size: clamp(43px, 6vw, 76px); line-height: 1.04; let
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
-}
-
-
-/* МОБИЛЬНЫЕ УСТРОЙСТВА — КНИЖНАЯ ОРИЕНТАЦИЯ */
-@media (max-width: 760px) and (orientation: portrait) {
-  .hero-video {
-    object-fit: contain;
-    object-position: center center;
-    opacity: 0.9;
-  }
-
-  .hero-shade {
-    background:
-      linear-gradient(0deg, rgba(4,15,27,.75), rgba(4,15,27,.15)),
-      linear-gradient(90deg, rgba(4,15,27,.2), rgba(4,15,27,.2));
-  }
-
-  .hero {
-    background: #071525;
-  }
-}
-
-/* МОБИЛЬНЫЕ УСТРОЙСТВА — АЛЬБОМНАЯ ОРИЕНТАЦИЯ */
-@media (max-width: 900px) and (orientation: landscape) {
-  .hero-video {
-    object-fit: cover;
-    object-position: center center;
-    opacity: 0.85;
-  }
-
-  .hero-content {
-    max-width: 75%;
-  }
 }
