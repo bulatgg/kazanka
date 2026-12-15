@@ -140,3 +140,36 @@ h2 { margin: 25px 0 0; font-size: clamp(43px, 6vw, 76px); line-height: 1.04; let
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА — КНИЖНАЯ ОРИЕНТАЦИЯ */
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero-video {
+    object-fit: contain;
+    object-position: center center;
+    opacity: 0.9;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(0deg, rgba(4,15,27,.75), rgba(4,15,27,.15)),
+      linear-gradient(90deg, rgba(4,15,27,.2), rgba(4,15,27,.2));
+  }
+
+  .hero {
+    background: #071525;
+  }
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА — АЛЬБОМНАЯ ОРИЕНТАЦИЯ */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-video {
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.85;
+  }
+
+  .hero-content {
+    max-width: 75%;
+  }
+}
